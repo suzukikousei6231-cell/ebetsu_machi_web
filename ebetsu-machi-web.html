@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>えべつのまちWEB | 江別・札幌のお店のためのウェブ制作</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafaf6;
+  --bg2:#f0eee5;
+  --leaf:#3d6b4a;
+  --leaf-soft:#7a9b7a;
+  --leaf-light:#e8efe5;
+  --gold:#b89968;
+  --ink:#2a2a26;
+  --soft:#6b6b65;
+  --border:#d8d4ca;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Zen Kaku Gothic New',sans-serif;
+  font-weight:400;
+  line-height:1.7;
+  letter-spacing:.02em;
+  overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.3rem 3rem;
+  background:rgba(250,250,246,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(216,212,202,.5);
+}
+.logo{display:flex;flex-direction:column;line-height:1.1}
+.logo-jp{font-size:1.1rem;font-weight:700;color:var(--ink);letter-spacing:.05em}
+.logo-en{font-family:'DM Serif Display',serif;font-style:italic;font-size:.7rem;color:var(--leaf);letter-spacing:.2em;margin-top:3px}
+nav{display:flex;gap:2rem;list-style:none}
+nav a{font-size:.85rem;color:var(--ink);text-decoration:none;letter-spacing:.1em;font-weight:500;position:relative;padding-bottom:3px}
+nav a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--leaf);transition:width .35s}
+nav a:hover{color:var(--leaf)}
+nav a:hover::after{width:100%}
+
+/* HERO */
+.hero{
+  min-height:90vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:7rem 2rem 4rem;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;
+  border-radius:50%;background:radial-gradient(circle,var(--leaf-light),transparent 70%);
+  z-index:0;
+}
+.hero::after{
+  content:'';position:absolute;bottom:-100px;left:-100px;width:350px;height:350px;
+  border-radius:50%;background:radial-gradient(circle,rgba(184,153,104,.08),transparent 70%);
+  z-index:0;
+}
+.hero-inner{max-width:780px;position:relative;z-index:1}
+.hero-tag{
+  display:inline-block;
+  font-family:'DM Serif Display',serif;font-style:italic;
+  font-size:.9rem;color:var(--leaf);letter-spacing:.25em;
+  margin-bottom:2rem;padding:.4rem 1.2rem;
+  border:1px solid var(--leaf-soft);border-radius:30px;
+  opacity:0;animation:fadeUp .8s .2s forwards;
+}
+.hero-title{
+  font-size:clamp(2.4rem,5vw,3.8rem);
+  font-weight:700;line-height:1.4;color:var(--ink);
+  letter-spacing:.02em;
+  opacity:0;animation:fadeUp 1s .4s forwards;
+}
+.hero-title .accent{color:var(--leaf);position:relative;display:inline-block}
+.hero-title .accent::after{
+  content:'';position:absolute;bottom:-4px;left:0;width:100%;height:6px;
+  background:var(--leaf-light);z-index:-1;
+}
+.hero-sub{
+  font-size:1.05rem;line-height:2.1;color:var(--soft);
+  margin-top:2.5rem;max-width:520px;margin-left:auto;margin-right:auto;
+  opacity:0;animation:fadeUp 1s .6s forwards;
+}
+.hero-cta{
+  display:flex;gap:1rem;justify-content:center;
+  margin-top:3rem;flex-wrap:wrap;
+  opacity:0;animation:fadeUp 1s .8s forwards;
+}
+.btn{display:inline-block;padding:1rem 2.4rem;font-size:.9rem;letter-spacing:.1em;text-decoration:none;font-weight:600;border-radius:6px;transition:.3s}
+.btn-fill{background:var(--leaf);color:var(--bg)}
+.btn-fill:hover{background:#2d5238;transform:translateY(-2px);box-shadow:0 8px 20px rgba(61,107,74,.25)}
+.btn-out{border:1.5px solid var(--leaf);color:var(--leaf);background:transparent}
+.btn-out:hover{background:var(--leaf);color:var(--bg)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTION COMMON */
+section{padding:6rem 2rem;position:relative}
+.container{max-width:1100px;margin:0 auto}
+.label{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-family:'DM Serif Display',serif;font-style:italic;
+  font-size:.85rem;color:var(--leaf);letter-spacing:.2em;
+  margin-bottom:1.2rem;
+}
+.label::before{content:'';width:24px;height:1px;background:var(--leaf)}
+.s-title{
+  font-size:clamp(1.8rem,3.5vw,2.6rem);
+  font-weight:700;line-height:1.4;color:var(--ink);
+  letter-spacing:.02em;margin-bottom:1rem;
+}
+.s-title em{color:var(--leaf);font-style:normal}
+.s-sub{color:var(--soft);font-size:.95rem;line-height:2;max-width:600px}
+
+/* OPEN BANNER */
+.open-banner{
+  background:linear-gradient(135deg,var(--leaf),#2d5238);
+  color:var(--bg);
+  padding:1.2rem 2rem;
+  display:flex;align-items:center;justify-content:center;gap:1rem;
+  flex-wrap:wrap;
+  text-align:center;
+}
+.open-banner .badge{
+  background:var(--gold);color:var(--ink);
+  padding:.25rem .8rem;border-radius:30px;
+  font-size:.7rem;font-weight:700;letter-spacing:.2em;
+}
+.open-banner .text{font-size:.92rem;letter-spacing:.05em}
+.open-banner strong{color:#ffd57a}
+
+/* ABOUT */
+.about{background:var(--bg2);text-align:center}
+.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin-top:4rem}
+.about-item{padding:0 1rem}
+.about-icon{
+  width:64px;height:64px;margin:0 auto 1.5rem;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;background:var(--leaf-light);color:var(--leaf);
+}
+.about-h{font-size:1.05rem;font-weight:700;margin-bottom:.8rem;color:var(--ink)}
+.about-p{font-size:.88rem;line-height:1.95;color:var(--soft)}
+
+/* SERVICES (PRICING) */
+.pricing{background:var(--bg)}
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:4rem}
+.plan{
+  background:var(--bg);border:1px solid var(--border);
+  padding:3rem 2.5rem;border-radius:8px;
+  position:relative;transition:.3s;
+}
+.plan:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.06)}
+.plan.featured{
+  border:2px solid var(--leaf);background:linear-gradient(180deg,var(--leaf-light) 0%,var(--bg) 30%);
+}
+.plan.featured::before{
+  content:'おすすめ';
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:var(--leaf);color:var(--bg);
+  padding:.4rem 1.4rem;border-radius:30px;
+  font-size:.7rem;font-weight:700;letter-spacing:.2em;
+}
+.plan-name{
+  font-family:'DM Serif Display',serif;font-style:italic;
+  font-size:1.6rem;color:var(--leaf);margin-bottom:.4rem;
+}
+.plan-jp{font-size:.85rem;color:var(--soft);letter-spacing:.15em;margin-bottom:1.5rem}
+.plan-price{
+  display:flex;align-items:baseline;gap:.4rem;
+  margin-bottom:.5rem;
+}
+.plan-price .num{font-size:2.4rem;font-weight:700;color:var(--ink)}
+.plan-price .yen{font-size:1.1rem;color:var(--soft)}
+.plan-price .old{font-size:.95rem;color:#999;text-decoration:line-through;margin-left:.5rem}
+.plan-note{font-size:.78rem;color:var(--soft);margin-bottom:1.8rem;letter-spacing:.05em}
+.plan-features{list-style:none;padding:0;margin:0 0 2rem 0}
+.plan-features li{
+  padding:.7rem 0;border-bottom:1px dashed var(--border);
+  display:flex;align-items:flex-start;gap:.6rem;
+  font-size:.9rem;color:var(--ink);line-height:1.6;
+}
+.plan-features li::before{
+  content:'✓';color:var(--leaf);font-weight:700;flex-shrink:0;
+}
+.plan-features li:last-child{border-bottom:none}
+
+/* PROCESS */
+.process{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:4rem;position:relative}
+.step{
+  background:var(--bg);padding:2.2rem 1.5rem;
+  border:1px solid var(--border);text-align:center;
+  position:relative;
+}
+.step:not(:last-child){border-right:none}
+.step-num{
+  font-family:'DM Serif Display',serif;font-style:italic;
+  font-size:2.4rem;color:var(--leaf);line-height:1;
+  margin-bottom:.6rem;
+}
+.step-title{font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.6rem}
+.step-desc{font-size:.82rem;color:var(--soft);line-height:1.85}
+.step::after{
+  content:'→';
+  position:absolute;top:50%;right:-12px;transform:translateY(-50%);
+  background:var(--leaf);color:var(--bg);
+  width:24px;height:24px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.78rem;z-index:2;
+}
+.step:last-child::after{display:none}
+
+/* WORKS (DEMO) */
+.works{background:var(--bg)}
+.works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:4rem}
+.work{
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:6px;overflow:hidden;
+  transition:.3s;
+}
+.work:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.08)}
+.work-thumb{
+  height:200px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.thumb-cafe{background:linear-gradient(135deg,#f4ede0,#e8d9bc)}
+.thumb-shokudo{background:linear-gradient(135deg,#f5ecdc,#ead7b8)}
+.thumb-salon{background:linear-gradient(135deg,#f7f4ee,#ebe4d6)}
+.work-thumb svg{width:80px;height:80px;opacity:.6}
+.work-body{padding:1.6rem 1.4rem}
+.work-cat{font-size:.7rem;color:var(--gold);letter-spacing:.25em;font-weight:700;margin-bottom:.4rem}
+.work-name{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--ink);margin-bottom:.4rem}
+.work-jp{font-size:.85rem;color:var(--soft)}
+
+/* CONTACT */
+.contact{background:var(--leaf);color:var(--bg);text-align:center;padding:6rem 2rem}
+.contact .label{color:#a8c0a8}
+.contact .label::before{background:#a8c0a8}
+.contact .s-title{color:var(--bg)}
+.contact .s-sub{color:#d8e0d4;margin:0 auto 3rem;max-width:540px}
+.contact-list{
+  display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;margin-top:3rem;
+}
+.contact-item{
+  display:flex;flex-direction:column;align-items:center;gap:.6rem;
+  padding:1.5rem 2rem;
+  border:1px solid rgba(255,255,255,.2);border-radius:8px;
+  min-width:200px;transition:.3s;text-decoration:none;color:inherit;
+}
+.contact-item:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4);transform:translateY(-3px)}
+.contact-icon{width:36px;height:36px;color:#ffd57a}
+.contact-key{font-size:.7rem;letter-spacing:.3em;color:#a8c0a8;font-weight:600}
+.contact-val{font-size:.95rem;color:var(--bg);font-weight:500}
+
+/* FOOTER */
+footer{background:var(--ink);color:var(--bg);padding:2.5rem 2rem;text-align:center}
+.f-logo{font-family:'DM Serif Display',serif;font-style:italic;font-size:1.4rem;letter-spacing:.1em;margin-bottom:.3rem}
+.f-sub{font-size:.78rem;opacity:.5;letter-spacing:.15em;margin-bottom:1.5rem}
+.f-c{font-size:.7rem;opacity:.4;letter-spacing:.2em}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  header{padding:1rem 1.2rem}
+  nav{gap:1rem}
+  nav a{font-size:.78rem}
+  .hero{padding:6rem 1.5rem 3rem;min-height:auto}
+  section{padding:4rem 1.5rem}
+  .about-grid{grid-template-columns:1fr;gap:2.5rem}
+  .pricing-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:.5rem}
+  .step{border:1px solid var(--border)!important;border-radius:8px}
+  .step::after{
+    top:auto;bottom:-14px;right:auto;left:50%;
+    transform:translateX(-50%) rotate(90deg);
+  }
+  .works-grid{grid-template-columns:1fr}
+  .contact-list{gap:1rem;flex-direction:column;align-items:center}
+  .contact-item{width:100%;max-width:300px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <span class="logo-jp">えべつのまちWEB</span>
+    <span class="logo-en">Ebetsu Machi WEB</span>
+  </div>
+  <nav>
+    <a href="#about">about</a>
+    <a href="#pricing">料金</a>
+    <a href="#process">流れ</a>
+    <a href="#works">事例</a>
+    <a href="#contact">お問い合わせ</a>
+  </nav>
+</header>
+
+<!-- OPEN BANNER -->
+<div class="open-banner">
+  <span class="badge">OPEN SPECIAL</span>
+  <span class="text">先着<strong> 3 名様限定</strong>｜オープン記念で <strong>5,000円OFF</strong></span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-tag">— 江別・札幌エリア対応</span>
+    <h1 class="hero-title">
+      地元のお店に、<br>
+      <span class="accent">ちょうどいい</span>ホームページを。
+    </h1>
+    <p class="hero-sub">
+      飲食店・サロン・個人店のための、<br>
+      シンプルで伝わるウェブサイト。<br><br>
+      集客・信頼・問い合わせ削減。<br>
+      お店に必要なことだけを、丁寧に形にします。
+    </p>
+    <div class="hero-cta">
+      <a href="#pricing" class="btn btn-fill">料金プランを見る</a>
+      <a href="#contact" class="btn btn-out">無料相談する</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="reveal">
+      <span class="label">about us</span>
+      <h2 class="s-title">小さなお店のための<br><em>身近な</em>ウェブ屋さん。</h2>
+      <p class="s-sub" style="margin:0 auto">
+        制作会社にお願いするほどではない、<br>
+        でもサイトは欲しい。<br>
+        そんなお店のための、<br>
+        ちょうどいい選択肢を目指しています。
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-item reveal">
+        <div class="about-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>
+        </div>
+        <div class="about-h">地元密着</div>
+        <p class="about-p">江別・札幌エリアのお店に特化。<br>地元を歩いて、<br>地元のお店を応援することが原点です。</p>
+      </div>
+      <div class="about-item reveal">
+        <div class="about-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4z"/></svg>
+        </div>
+        <div class="about-h">わかりやすい料金</div>
+        <p class="about-p">追加料金なしの定額制。<br>最初に提示した金額のまま、<br>サイトをお渡しします。</p>
+      </div>
+      <div class="about-item reveal">
+        <div class="about-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <div class="about-h">気軽な相談</div>
+        <p class="about-p">難しい言葉は使いません。<br>InstagramのDMから、<br>お気軽にお話しいただけます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <span class="label">pricing</span>
+      <h2 class="s-title"><em>シンプル</em>な料金プラン</h2>
+      <p class="s-sub" style="margin:0 auto 1rem">
+        ご予算とご希望に合わせて、<br>
+        2つのプランからお選びいただけます。
+      </p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="plan reveal">
+        <div class="plan-name">Light</div>
+        <div class="plan-jp">ライトプラン</div>
+        <div class="plan-price">
+          <span class="num">25,000</span>
+          <span class="yen">円</span>
+          <span class="old">30,000円</span>
+        </div>
+        <p class="plan-note">※ オープン記念価格（先着3名様）</p>
+        <ul class="plan-features">
+          <li>1ページのシンプルなサイト</li>
+          <li>スマホ対応デザイン</li>
+          <li>お店の情報・写真を掲載</li>
+          <li>Googleマップ埋め込み</li>
+          <li>納品後はご自身で管理</li>
+        </ul>
+        <a href="#contact" class="btn btn-out" style="display:block;text-align:center">このプランで相談する</a>
+      </div>
+
+      <div class="plan featured reveal" style="transition-delay:.1s">
+        <div class="plan-name">Standard</div>
+        <div class="plan-jp">スタンダードプラン</div>
+        <div class="plan-price">
+          <span class="num">38,000</span>
+          <span class="yen">円</span>
+          <span class="old">45,000円</span>
+        </div>
+        <p class="plan-note">※ オープン記念価格（先着3名様）</p>
+        <ul class="plan-features">
+          <li>1ページのこだわりサイト</li>
+          <li>スマホ対応デザイン</li>
+          <li>独自ドメイン取得サポート</li>
+          <li>1年間のサーバー管理込み</li>
+          <li>納品後3ヶ月のサポート付き</li>
+          <li>ロゴ・写真の簡易調整</li>
+        </ul>
+        <a href="#contact" class="btn btn-fill" style="display:block;text-align:center">このプランで相談する</a>
+      </div>
+    </div>
+    <p style="margin-top:2rem;font-size:.78rem;color:var(--soft);text-align:center;letter-spacing:.05em">
+      ※ 表示価格は税込。お見積もりは無料です。<br>
+      記載のないオプションも個別にご相談ください。
+    </p>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <span class="label">process</span>
+      <h2 class="s-title">制作の<em>流れ</em></h2>
+      <p class="s-sub" style="margin:0 auto">
+        ご相談から納品まで、おおよそ <strong>2〜3週間</strong> でお渡しします。
+      </p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-title">ご相談・ヒアリング</div>
+        <div class="step-desc">DMやメールでお気軽に。<br>お店の雰囲気・ご希望を<br>お聞きします。</div>
+      </div>
+      <div class="step reveal" style="transition-delay:.05s">
+        <div class="step-num">02</div>
+        <div class="step-title">お見積もり・ご契約</div>
+        <div class="step-desc">プランと金額を提示。<br>納得いただいてから<br>着手します。</div>
+      </div>
+      <div class="step reveal" style="transition-delay:.1s">
+        <div class="step-num">03</div>
+        <div class="step-title">デザイン・制作</div>
+        <div class="step-desc">ラフをお見せしつつ、<br>お店に合った形に<br>仕上げていきます。</div>
+      </div>
+      <div class="step reveal" style="transition-delay:.15s">
+        <div class="step-num">04</div>
+        <div class="step-title">公開・納品</div>
+        <div class="step-desc">ご確認いただき、<br>修正後に公開。<br>URLをお渡しして完了です。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section class="works" id="works">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <span class="label">works</span>
+      <h2 class="s-title">制作<em>事例</em></h2>
+      <p class="s-sub" style="margin:0 auto">
+        業種ごとに違う雰囲気で、<br>
+        3つのデモサイトを公開しています。
+      </p>
+    </div>
+
+    <div class="works-grid">
+      <div class="work reveal">
+        <div class="work-thumb thumb-cafe">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#3a2418" stroke-width="2">
+            <path d="M30 45 Q30 80 50 80 Q70 80 70 45 Z" fill="#fff"/>
+            <ellipse cx="50" cy="45" rx="20" ry="6" fill="#3a2418"/>
+            <path d="M70 55 Q82 58 82 65 Q82 72 70 70" />
+            <path d="M44 30 Q44 35 46 38 M50 28 Q50 33 52 36 M56 30 Q56 35 58 38" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="work-body">
+          <div class="work-cat">CAFE</div>
+          <div class="work-name">Hokkori Coffee</div>
+          <div class="work-jp">札幌のサードウェーブカフェ</div>
+        </div>
+      </div>
+
+      <div class="work reveal" style="transition-delay:.05s">
+        <div class="work-thumb thumb-shokudo">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#2a2520" stroke-width="2">
+            <rect x="20" y="40" width="60" height="35" rx="4" fill="#5a3a22"/>
+            <circle cx="38" cy="55" r="9" fill="#fff"/>
+            <circle cx="62" cy="55" r="9" fill="#a64418"/>
+            <line x1="20" y1="80" x2="80" y2="80"/>
+          </svg>
+        </div>
+        <div class="work-body">
+          <div class="work-cat">DINING</div>
+          <div class="work-name">町食堂 たけうち</div>
+          <div class="work-jp">江別の老舗食堂</div>
+        </div>
+      </div>
+
+      <div class="work reveal" style="transition-delay:.1s">
+        <div class="work-thumb thumb-salon">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#3d4f33" stroke-width="2">
+            <path d="M50 20 Q70 35 65 60 Q55 80 50 82 Q45 80 35 60 Q30 35 50 20 Z" fill="#5e7251"/>
+            <line x1="50" y1="20" x2="50" y2="82"/>
+          </svg>
+        </div>
+        <div class="work-body">
+          <div class="work-cat">SALON</div>
+          <div class="work-name">NaCo</div>
+          <div class="work-jp">札幌のヘアサロン</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <span class="label">contact</span>
+    <h2 class="s-title">まずはお気軽に<br>ご相談ください。</h2>
+    <p class="s-sub">
+      ご相談・お見積もりは<br>すべて無料です。<br><br>
+      「費用感だけ知りたい」<br>というご質問も大歓迎です。
+    </p>
+
+    <div class="contact-list">
+      <a href="https://instagram.com/ebetsu_machi_web" class="contact-item" target="_blank">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="2" y="2" width="20" height="20" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+        </svg>
+        <span class="contact-key">INSTAGRAM</span>
+        <span class="contact-val">@ebetsu_machi_web</span>
+      </a>
+      <a href="mailto:ebetsu.machi.web@example.com" class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="M2 7l10 7 10-7"/>
+        </svg>
+        <span class="contact-key">EMAIL</span>
+        <span class="contact-val">ebetsu.machi.web@example.com</span>
+      </a>
+      <a href="tel:080-0000-0000" class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+        </svg>
+        <span class="contact-key">PHONE</span>
+        <span class="contact-val">080-0000-0000</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">えべつのまちWEB</div>
+  <p class="f-sub">Ebetsu Machi WEB — 江別・札幌のお店のためのウェブ制作</p>
+  <p class="f-c">© 2025 EBETSU MACHI WEB. All rights reserved.</p>
+</footer>
+
+<script>
+const ob=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>ob.observe(el));
+</script>
+</body>
+</html>
